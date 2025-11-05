@@ -1,0 +1,65 @@
+.repository-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: linear-gradient(150deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.78));
+  color: #e2e8f0;
+  border: 1px solid rgba(59, 130, 246, 0.22);
+}
+
+mat-card-title {
+  color: #f8fafc;
+}
+
+mat-card-subtitle {
+  color: rgba(226, 232, 240, 0.7);
+}
+
+.owner-avatar {
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+}
+
+.description {
+  color: rgba(226, 232, 240, 0.92);
+  margin-bottom: 1rem;
+
+  &.muted {
+    color: rgba(148, 163, 184, 0.75);
+    font-style: italic;
+  }
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.topics {
+  mat-chip {
+    font-size: 0.75rem;
+  }
+}
+
+mat-card-actions {
+  margin-top: auto;
+}
+
+mat-chip {
+  background: rgba(59, 130, 246, 0.28);
+  color: #f8fafc;
+}
+
+mat-chip.color-primary.mat-mdc-chip-selected {
+  background: rgba(59, 130, 246, 0.55);
+}
+
+mat-card-actions button {
+  color: #f8fafc !important;
+}
+
+mat-card-actions .mat-mdc-raised-button {
+  background: linear-gradient(135deg, #ec4899, #d946ef);
+}

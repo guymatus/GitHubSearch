@@ -1,0 +1,130 @@
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+  padding-inline: clamp(1rem, 3vw, 3.25rem);
+  background: #0b1220ee;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  color: #f8fafc;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.brand:hover,
+.brand:focus-visible {
+  background: rgba(148, 163, 184, 0.12);
+  transform: translateY(-1px);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.65rem;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  color: #f8fafc;
+}
+
+.brand-text {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-name {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.brand-tagline {
+  font-size: 0.72rem;
+  opacity: 0.7;
+}
+
+.nav-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.25rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: background-color 160ms ease, transform 160ms ease;
+  color: inherit;
+}
+
+.nav-button:hover,
+.nav-button:focus-visible {
+  background: rgba(148, 163, 184, 0.12);
+  transform: translateY(-1px);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.welcome {
+  font-weight: 500;
+  margin-inline: 0.5rem 1rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 9999px;
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.outline-button {
+  border-color: rgba(148, 163, 184, 0.6) !important;
+  color: #e2e8f0 !important;
+  border-radius: 9999px;
+  padding: 0.45rem 1.5rem;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.outline-button:hover,
+.outline-button:focus-visible {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(96, 165, 250, 0.8) !important;
+}
+
+.active-link {
+  font-weight: 600;
+  background: rgba(59, 130, 246, 0.18);
+}
+
+.app-content {
+  min-height: calc(100vh - 64px);
+  background: linear-gradient(180deg, #0f172a 0%, #0b1221 60%, #070c17 100%);
+  color: #e2e8f0;
+  padding-bottom: 3rem;
+}
+
+@media (max-width: 768px) {
+  .app-toolbar {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-inline: 1rem;
+  }
+
+  .brand-text {
+    display: none;
+  }
+
+  .welcome {
+    display: none;
+  }
+}

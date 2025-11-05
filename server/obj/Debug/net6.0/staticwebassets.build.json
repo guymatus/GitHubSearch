@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "iNTCTufNPdwocvxXwo4lPSoHIBrSYOtQaeTFpWkjpAI=",
+  "Source": "GitHubSearch.Api",
+  "BasePath": "_content/GitHubSearch.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

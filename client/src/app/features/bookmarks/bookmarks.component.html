@@ -1,0 +1,20 @@
+<section class="bookmarks-shell">
+  <header class="bookmarks-header">
+    <h2>Bookmarked Repositories</h2>
+    <p *ngIf="bookmarks.length" class="bookmark-count">{{ bookmarks.length }} saved</p>
+  </header>
+
+  <section class="grid" *ngIf="bookmarks.length; else emptyBookmarks">
+    <app-repository-card
+      *ngFor="let repository of bookmarks"
+      [repository]="repository"
+      [bookmarked]="true"
+      (removeBookmark)="remove($event)"
+      (open)="open($event)"
+    ></app-repository-card>
+  </section>
+
+  <ng-template #emptyBookmarks>
+    <p class="empty-state">You have not bookmarked any repositories yet.</p>
+  </ng-template>
+</section>

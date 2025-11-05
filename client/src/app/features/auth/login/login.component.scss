@@ -1,0 +1,102 @@
+.login-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 6rem);
+  background: radial-gradient(circle at 30% 15%, rgba(37, 99, 235, 0.75), rgba(15, 23, 42, 0.95) 60%, #020617 85%);
+}
+
+.login-card {
+  width: min(100%, 420px);
+  backdrop-filter: blur(20px);
+  border-radius: 1.75rem;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.75));
+  padding: 0 1rem 1rem;
+}
+
+.login-avatar {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #38bdf8, #4f46e5);
+  color: #020617;
+  mat-icon {
+    width: auto;
+    height: 2rem;
+    font-size: 1.75rem;
+  }
+}
+
+.login-card mat-card-title {
+  font-size: 1.65rem;
+  letter-spacing: 0.02em;
+  color: #e2e8f0;
+}
+
+.login-highlight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block: 1rem 1.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  background: rgba(59, 130, 246, 0.16);
+  color: #cbd5f5;
+  font-weight: 500;
+}
+
+.login-highlight mat-icon {
+  color: #2563eb;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-field {
+  width: 100%;
+}
+
+.submit-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: stretch;
+  justify-content: center;
+  padding-block: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  color: #f8fafc;
+}
+
+mat-form-field {
+  --mat-form-field-container-underline-color: rgba(148, 163, 184, 0.35);
+  --mat-form-field-container-text-color: #e2e8f0;
+  --mat-form-field-container-background-color: rgba(15, 23, 42, 0.35);
+  --mat-form-field-label-text-color: #f8fafc;
+  --mat-form-field-focus-label-text-color: #f8fafc;
+}
+
+.mat-mdc-input-element {
+  color: #f8fafc;
+}
+
+.mat-mdc-input-element::placeholder {
+  color: rgba(248, 250, 252, 0.8);
+}
+
+.mat-mdc-form-field-subscript-wrapper,
+.mat-mdc-form-field-hint-wrapper {
+  color: rgba(203, 213, 225, 0.8);
+}
+
+.mat-mdc-raised-button.mat-primary {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.mat-mdc-form-field.mat-focused .mat-mdc-form-field-outline-thick {
+  color: #60a5fa;
+}

@@ -1,0 +1,58 @@
+<mat-card class="repository-card">
+  <mat-card-header>
+    <div mat-card-avatar class="owner-avatar" [style.background-image]="'url(' + repository.owner.avatarUrl + ')'" aria-hidden="true"></div>
+    <mat-card-title>{{ repository.fullName }}</mat-card-title>
+    <mat-card-subtitle>{{ repository.owner.login }}</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <p class="description" *ngIf="repository.description; else noDescription">
+      {{ repository.description }}
+    </p>
+    <ng-template #noDescription>
+      <p class="description muted">No description provided.</p>
+    </ng-template>
+
+    <div class="meta">
+      <mat-chip-set aria-label="Repository metadata">
+        <mat-chip *ngIf="repository.language">{{ repository.language }}</mat-chip>
+        <mat-chip matTooltip="Stars">
+        
+          <span>{{ repository.stars | number }}</span>
+        </mat-chip>
+        <mat-chip matTooltip="Forks">
+        
+          <span>{{ repository.forks | number }}</span>
+        </mat-chip>
+        <mat-chip matTooltip="Open issues">
+         
+          <span>{{ repository.openIssues | number }}</span>
+        </mat-chip>
+      </mat-chip-set>
+
+      <mat-chip-set *ngIf="repository.topics?.length" class="topics">
+        <mat-chip *ngFor="let topic of repository.topics | slice:0:4" color="primary" selected>
+          {{ topic }}
+        </mat-chip>
+      </mat-chip-set>
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions align="end">
+    <button mat-button type="button" (click)="openClicked()">
+     
+      Open
+    </button>
+
+    <button
+      mat-raised-button
+      color="accent"
+      type="button"
+      (click)="bookmarkClicked()"
+      [attr.aria-pressed]="bookmarked"
+    >
+     
+      <span>{{ bookmarked ? 'Remove bookmark' : 'Bookmark' }}</span>
+    </button>
+  </mat-card-actions>
+</mat-card>

@@ -1,0 +1,65 @@
+<section class="search-shell">
+  <mat-card class="search-hero mat-elevation-z12">
+    <mat-card-header>
+      <div mat-card-avatar class="hero-avatar" aria-hidden="true">
+        <span class="hero-initials">GE</span>
+      </div>
+      <mat-card-title>Find standout GitHub repositories</mat-card-title>
+      <mat-card-subtitle>Track innovation, monitor stars, and curate the work that matters most.</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form class="search-form" [formGroup]="searchForm" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline" class="query-field">
+          <mat-label>Search GitHub</mat-label>
+          <input
+            matInput
+            type="text"
+            formControlName="query"
+            placeholder="Search by repository, topic, or organization"
+            (keyup.enter)="submit()"
+            autocomplete="off"
+          />
+        </mat-form-field>
+
+        <button mat-raised-button color="accent" type="submit" class="cta-button" [disabled]="isSearching">
+          Search Repositories
+        </button>
+      </form>
+
+      <mat-chip-listbox class="quick-filters" aria-label="Quick filters">
+        <mat-chip-option
+          *ngFor="let filter of quickFilters"
+          (click)="applyQuickFilter(filter)"
+          [selected]="queryControl.value === filter"
+        >
+          {{ filter }}
+        </mat-chip-option>
+      </mat-chip-listbox>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-progress-bar *ngIf="isSearching" mode="indeterminate"></mat-progress-bar>
+
+  <section class="results" *ngIf="repositories.length; else emptyState">
+    <app-repository-card
+      *ngFor="let repository of repositories; trackBy: trackByRepositoryId"
+      [repository]="repository"
+      [bookmarked]="bookmarkedIds.has(repository.id)"
+      (bookmark)="bookmark($event)"
+      (removeBookmark)="removeBookmark($event)"
+      (open)="open($event)"
+    ></app-repository-card>
+  </section>
+
+  <ng-template #emptyState>
+    <mat-card class="empty-card mat-elevation-z2">
+      <mat-card-content>
+    
+        <p>
+          {{ hasSearched ? 'No repositories match your filters. Try another keyword or explore a quick filter above.' : 'Start by exploring a trend or search for a repository you love.' }}
+        </p>
+      </mat-card-content>
+    </mat-card>
+  </ng-template>
+</section>

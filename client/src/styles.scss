@@ -1,0 +1,37 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+body {
+  margin: 0;
+  font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f4f6fb;
+  color: rgba(15, 23, 42, 0.87);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+mat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: 1.75rem;
+}
+
+.mat-mdc-button-base {
+  color: #f8fafc !important;
+}
+
+.mat-mdc-button-base .mdc-button__label,
+.mat-mdc-button-base .mdc-button__icon {
+  color: inherit !important;
+}
